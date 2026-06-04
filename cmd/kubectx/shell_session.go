@@ -140,7 +140,7 @@ func fzfPickContext(selfCmd string, stderr io.Writer) (string, error) {
 
 	cmd := exec.Command("fzf", "--ansi", "--no-preview")
 	var out bytes.Buffer
-	cmd.Stdin = os.Stdin
+	cmd.Stdin = strings.NewReader(strings.Join(ctxNames, "\n") + "\n")
 	cmd.Stderr = stderr
 	cmd.Stdout = &out
 
